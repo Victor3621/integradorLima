@@ -1,0 +1,623 @@
+/* ============================================================
+   Portfólio — Victor Matheus Tempesta Casemiro
+   Arquivo: css/style.css
+   Os comentários numerados indicam onde cada requisito foi usado.
+   ============================================================ */
+
+/* 10. FONTES PERSONALIZADAS — @font-face com arquivos locais em fonts/ */
+@font-face {
+  font-family: "PoppinsLocal";
+  src: url("../fonts/Poppins-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PoppinsLocal";
+  src: url("../fonts/Poppins-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* 1. SELETORES CSS
+   - Elemento: body, p, h1, h2, h3, img
+   - Classe: .container, .card, .btn, .menu, .bio ...
+   - ID: #inicio, #sobre, #habilidades, #contato, #btn-imprimir
+   - Agrupados: h1, h2, h3, .logo, .btn { ... }
+   - Avançados: .card:hover, .card:focus-within, .card:not(.card--especial),
+     .btn:focus-visible, section[id], .bio p:first-of-type::first-letter,
+     a[href^="http"]::after (na impressão)
+*/
+h1,
+h2,
+h3,
+.logo,
+.btn {
+  font-family: "PoppinsLocal", system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* 2. CORES
+   - Hexadecimal: #0b1020, #ffffff, #7c3aed, #22d3ee ...
+   - RGB: rgb(34, 211, 238), rgb(30, 64, 175), rgb(124, 58, 237)
+   - RGBA: rgba(255, 255, 255, 0.06), rgba(11, 16, 32, 0.85) ...
+   - currentColor: usado em .eyebrow, .d20 e .btn (border: 1px solid currentColor)
+*/
+:root {
+  --preto: #0b1020;
+  --branco: #ffffff;
+  --violeta: #7c3aed;
+  --ciano: rgb(34, 211, 238);
+  --card-fundo: rgba(255, 255, 255, 0.06);
+  --borda: rgba(255, 255, 255, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--preto);
+  color: var(--branco);
+  font-family: "PoppinsLocal", system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+p {
+  margin-top: 0.75rem;
+}
+
+img {
+  max-width: 100%;
+}
+
+.container {
+  width: min(1100px, 92%);
+  margin-inline: auto;
+}
+
+section[id] {
+  scroll-margin-top: 80px;
+}
+
+/* Cabeçalho e menu */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(11, 16, 32, 0.85);
+  border-bottom: 1px solid var(--borda);
+  backdrop-filter: blur(10px);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 0;
+}
+
+.logo {
+  color: var(--branco);
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.logo__ponto {
+  color: var(--ciano);
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.1rem;
+}
+
+/* 6. TRANSITION — transição suave no menu */
+.menu a {
+  display: inline-block;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.92rem;
+  text-decoration: none;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.menu a:hover {
+  color: var(--ciano);
+  transform: translateY(-2px);
+}
+
+.btn:focus-visible,
+.menu a:focus-visible {
+  outline: 2px solid var(--ciano);
+  outline-offset: 3px;
+}
+
+/* Botões */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.7rem 1.2rem;
+  border: 1px solid currentColor; /* currentColor */
+  border-radius: 999px;
+  background: var(--violeta);
+  color: var(--branco);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease,
+              filter 0.25s ease, background-color 0.25s ease; /* 6. TRANSITION */
+}
+
+.btn:hover {
+  transform: translateY(-3px) scale(1.04); /* 5. TRANSFORMAÇÃO 2D */
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  filter: brightness(1.08);
+}
+
+.btn--pequeno {
+  min-height: 36px;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.85rem;
+}
+
+.btn--secundario {
+  background: rgb(30, 64, 175); /* RGB */
+}
+
+/* 3. GRADIENTES — aplicação 2/4: botão em destaque
+   8. BORDER IMAGE — borda por imagem no botão em destaque */
+.btn--destaque {
+  border: 4px solid transparent;
+  border-image: linear-gradient(135deg, #f59e0b, #ec4899, #22d3ee) 1;
+  border-radius: 0;
+  background: linear-gradient(135deg, #7c3aed, #2563eb);
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 4rem 0 4.5rem;
+
+  /* 9. MÚLTIPLOS BACKGROUNDS — três camadas sobrepostas
+     3. GRADIENTES — aplicação 1/4: linear-gradient() no hero */
+  background:
+    radial-gradient(circle at 12% 18%, rgba(124, 58, 237, 0.45), transparent 38%),
+    radial-gradient(circle at 88% 78%, rgba(34, 211, 238, 0.28), transparent 36%),
+    linear-gradient(145deg, #0b1020 0%, #171332 55%, #0b1020 100%);
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.eyebrow {
+  display: inline-block;
+  padding-left: 0.75rem;
+  border-left: 3px solid currentColor; /* currentColor */
+  color: var(--ciano);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  margin-top: 1rem;
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  line-height: 1.05;
+}
+
+.hero h1 span {
+  display: block;
+  color: var(--ciano);
+  font-size: 0.58em;
+}
+
+.hero__resumo {
+  max-width: 52ch;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 1.05rem;
+}
+
+.hero__resumo strong {
+  color: var(--branco);
+}
+
+.hero__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 1.6rem;
+}
+
+/* Foto — transformações rotate/translate/scale */
+.foto-frame {
+  justify-self: center;
+  width: min(100%, 320px);
+  padding: 10px;
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.9), rgba(34, 211, 238, 0.8));
+  border-radius: 26px;
+  transform: rotate(-2deg);
+  transition: transform 0.4s ease, box-shadow 0.4s ease; /* 6. TRANSITION */
+}
+
+.foto-frame:hover {
+  transform: translateY(-8px) rotate(0deg) scale(1.03); /* 5. TRANSFORMAÇÕES 2D */
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.foto-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+}
+
+.foto-frame__legenda {
+  display: block;
+  margin-top: 0.6rem;
+  color: var(--branco);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+/* Elemento decorativo com animação */
+.d20 {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border: 2px solid currentColor; /* currentColor */
+  background: rgba(11, 16, 32, 0.7);
+  clip-path: polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+  color: var(--ciano);
+  font-weight: 700;
+
+  /* 7. ANIMATION */
+  animation: flutuar 3.5s ease-in-out infinite;
+}
+
+/* 7. ANIMATION — @keyframes usado pelo .d20 */
+@keyframes flutuar {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(-10px) rotate(10deg); }
+}
+
+/* Seções */
+.secao {
+  padding: 4rem 0;
+}
+
+.secao--clara {
+  background: #111731;
+  border-top: 1px solid var(--borda);
+  border-bottom: 1px solid var(--borda);
+}
+
+.secao h2 {
+  margin-bottom: 1.2rem;
+  font-size: clamp(1.6rem, 4vw, 2.3rem);
+}
+
+.intro {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* 4. CSS COLUMNS — column-count e column-gap na biografia */
+.bio {
+  column-count: 2;
+  column-gap: 2.5rem;
+  column-rule: 1px solid var(--borda);
+}
+
+.bio p {
+  margin-bottom: 1rem;
+  break-inside: avoid;
+}
+
+/* Seletor avançado: pseudo-elemento ::first-letter */
+.bio p:first-of-type::first-letter {
+  float: left;
+  margin: 0.1rem 0.4rem 0 0;
+  color: var(--ciano);
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.nota {
+  margin-top: 1rem;
+  padding: 0.8rem 1rem;
+  border-left: 3px solid var(--ciano);
+  border-radius: 0 10px 10px 0;
+  background: rgba(34, 211, 238, 0.08);
+}
+
+/* Cards */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 1rem;
+  margin-top: 1.8rem;
+}
+
+.card {
+  padding: 1.25rem;
+  background: var(--card-fundo);
+  border: 1px solid var(--borda);
+
+  /* 6. TRANSITION — transições em cards de projeto/interesse */
+  transition: transform 0.3s ease, background 0.3s ease,
+              border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Seletor avançado: :not() */
+.card:not(.card--especial) {
+  border-radius: 16px;
+}
+
+/* 5. TRANSFORMAÇÕES 2D + 1. SELETOR AVANÇADO :hover / :focus-within */
+.card:hover,
+.card:focus-within {
+  transform: translateY(-8px) scale(1.03);
+  background: rgba(124, 58, 237, 0.18);
+  border-color: var(--ciano);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+}
+
+.card__icone {
+  display: inline-block;
+  color: var(--ciano);
+  font-size: 1.8rem;
+  font-weight: 700;
+  transition: transform 0.3s ease;
+}
+
+/* 5. TRANSFORMAÇÃO 2D — rotate() no ícone do card */
+.card:hover .card__icone {
+  transform: rotate(-12deg) scale(1.15);
+}
+
+.card h3 {
+  margin: 0.6rem 0 0.35rem;
+  font-size: 1.05rem;
+}
+
+.card p {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.9rem;
+}
+
+/* 8. BORDER IMAGE — aplicação identificável em card especial */
+.card--especial {
+  border: 4px solid transparent;
+  border-image: linear-gradient(135deg, #22d3ee, #a855f7, #f59e0b) 1;
+  border-radius: 0;
+  background: #141a33;
+}
+
+/* Rodapé */
+.rodape {
+  padding: 3rem 0 1.5rem;
+  border-top: 1px solid var(--borda);
+
+  /* 3. GRADIENTES — aplicação 3/4: linear-gradient() no rodapé */
+  background: linear-gradient(120deg, #171332, #0b1020 60%, #1f1b3a);
+}
+
+.rodape__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.rodape h2 {
+  font-size: 1.6rem;
+}
+
+.rodape p {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.rodape__fim {
+  margin-top: 2rem;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+/* Ajustes para telas pequenas */
+@media (max-width: 760px) {
+  .header-inner {
+    flex-wrap: wrap;
+  }
+
+  .hero__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bio {
+    column-count: 1;
+    column-rule: none;
+  }
+
+  .d20 {
+    display: none;
+  }
+}
+
+/* ============================================================
+   11. ESTILO PARA IMPRESSÃO
+   - @page configura formato A4 e margens
+   - @media print cria a versão específica para impressão/PDF
+   - menu, botões e animações são ocultados
+   - cores, textos e imagem são ajustados para leitura
+   ============================================================ */
+@page {
+  size: A4 portrait;
+  margin: 1.5cm;
+}
+
+@media print {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 11pt;
+    line-height: 1.35;
+  }
+
+  .no-print,
+  .menu,
+  .btn,
+  .d20,
+  .hero__acoes {
+    display: none !important;
+  }
+
+  .site-header {
+    position: static;
+    background: #fff !important;
+    border-bottom: 1pt solid #000;
+    backdrop-filter: none;
+  }
+
+  .hero {
+    padding: 0 0 12pt;
+    background: #fff !important;
+  }
+
+  .hero h1,
+  .hero h1 span,
+  .hero__resumo strong,
+  .secao h2,
+  .rodape h2 {
+    color: #000 !important;
+  }
+
+  .eyebrow,
+  .intro,
+  .card p,
+  .rodape p,
+  .rodape__fim {
+    color: #333 !important;
+  }
+
+  .hero__grid {
+    display: block;
+  }
+
+  .foto-frame {
+    width: 4.5cm;
+    margin-bottom: 10pt;
+    padding: 4pt;
+    border: 1pt solid #000;
+    border-radius: 0;
+    background: #fff !important;
+    transform: none !important;
+  }
+
+  .foto-frame img {
+    border-radius: 0;
+    filter: grayscale(1);
+  }
+
+  .foto-frame__legenda {
+    color: #000 !important;
+    font-size: 8pt;
+  }
+
+  .secao {
+    padding: 10pt 0;
+  }
+
+  .secao--clara {
+    background: #fff !important;
+    border-color: #000;
+  }
+
+  .bio {
+    column-count: 2;
+    column-gap: 1cm;
+    column-rule: 1pt solid #999;
+  }
+
+  .bio p {
+    margin-bottom: 6pt;
+  }
+
+  .bio p:first-of-type::first-letter {
+    color: #000 !important;
+  }
+
+  .cards {
+    grid-template-columns: 1fr 1fr;
+    gap: 6pt;
+  }
+
+  .card,
+  .card--especial {
+    padding: 8pt;
+    break-inside: avoid;
+    border: 1pt solid #000 !important;
+    border-image: none !important;
+    border-radius: 0 !important;
+    background: #fff !important;
+    transform: none !important;
+  }
+
+  .card__icone {
+    color: #000 !important;
+  }
+
+  .rodape {
+    padding: 10pt 0 0;
+    border-top: 1pt solid #000;
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  a {
+    color: #000 !important;
+    text-decoration: underline;
+  }
+
+  /* Seletor avançado usado apenas na impressão */
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 8pt;
+  }
+}
